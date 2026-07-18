@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this software and the associated manuscript when using DCTS-TCN."
+title: "DCTS-TCN: Degradation-Clock Temporal Convolutional Survival Learning"
+type: software
+authors:
+  - family-names: Yang
+    given-names: Qinghua
+  - family-names: Zhang
+    given-names: Hanze
+  - family-names: Chen
+    given-names: Weiyang
+version: 1.0.0
+date-released: 2026-07-18
+license: MIT

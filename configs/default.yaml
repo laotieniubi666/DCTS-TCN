@@ -1,0 +1,51 @@
+seed: 2026
+
+data:
+  source_url: "https://services1.arcgis.com/qAo1OsXi67t7XgmS/ArcGIS/rest/services/Water_Main_Breaks/FeatureServer/0/query"
+  closure_date: "2022-10-28"
+  train_end_year: 2012
+  validation_end_year: 2016
+  test_end_year: 2022
+  history_quarters: 32
+  material_vocabulary: ["CI", "DI", "PVC", "PVCO", "CPP", "XXX", "OTHER"]
+  expected_dynamic_channels: 12
+
+model:
+  temporal_channels: 32
+  kernel_size: 3
+  dilations: [1, 2, 4, 8]
+  dropout: 0.10
+  fusion_hidden: 64
+  latent_dim: 32
+  mixture_components: 4
+  minimum_velocity: 0.20
+  minimum_shape: 0.45
+  log_scale_min: -2.5
+  log_scale_max: 4.2
+  scale_min: 0.05
+  scale_max: 80.0
+
+training:
+  learning_rate: 0.0015
+  weight_decay: 0.0002
+  batch_size: 128
+  gradient_clip: 5.0
+  max_epochs: 22
+  early_stopping_patience: 4
+  num_workers: 0
+  device: "auto"
+
+neural_baselines:
+  time_bins: 60
+  bin_width_years: 0.5
+  hidden_dim: 64
+  dropout: 0.10
+  max_epochs: 22
+  early_stopping_patience: 4
+
+evaluation:
+  horizons_years: [1, 2, 3, 4, 5]
+  rmst_horizon_years: 30.0
+  rmst_step_years: 0.5
+  calibration_bins: 5
+  bootstrap_repetitions: 600
